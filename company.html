@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Company Preparation | SMART PLACEMENT SYSTEM</title>
+    <meta name="description" content="Reusable company preparation template for Smart Placement System.">
+
+    <link rel="shortcut icon" href="images/favicon.ico" type="image/x-icon">
+    <link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700,900" rel="stylesheet">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/font-awesome.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="sps-home sps-company-page">
+    <header class="sps-header">
+        <nav class="navbar navbar-default sps-navbar">
+            <div class="container">
+                <div class="navbar-header">
+                    <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#sps-navbar-menu" aria-expanded="false">
+                        <span class="sr-only">Toggle navigation</span>
+                        <span class="icon-bar"></span>
+                        <span class="icon-bar"></span>
+                        <span class="icon-bar"></span>
+                    </button>
+                    <a class="navbar-brand sps-brand" href="index.html">
+                        <span class="sps-brand-mark">SP</span>
+                        <span>SMART PLACEMENT SYSTEM</span>
+                    </a>
+                </div>
+
+                <div id="sps-navbar-menu" class="collapse navbar-collapse">
+                    <ul class="nav navbar-nav navbar-right">
+                        <li><a href="index.html#features">Features</a></li>
+                        <li><a href="index.html#companies">Companies</a></li>
+                        <li><a href="studentdashboard.html">Student Dashboard</a></li>
+                        <li><a href="student-login.html">Student Login</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="sps-company-hero">
+            <div class="container">
+                <div class="sps-company-hero-grid">
+                    <div>
+                        <p class="sps-kicker">Company Preparation</p>
+                        <h1 id="companyName">Company</h1>
+                        <p id="companyOverview" class="sps-company-overview">Loading company preparation guide...</p>
+                        <div class="sps-company-actions">
+                            <a class="btn btn-primary sps-btn-primary" href="studentdashboard.html">Open Student Portal</a>
+                            <a class="btn sps-btn-light" href="#roadmap">View Roadmap</a>
+                        </div>
+                    </div>
+                    <div class="sps-company-logo-card" id="companyLogoCard" aria-hidden="true">SP</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="sps-section sps-company-content">
+            <div class="container">
+                <div class="sps-company-layout">
+                    <aside class="sps-company-sidebar">
+                        <h2>Companies</h2>
+                        <nav id="companyNav"></nav>
+                    </aside>
+
+                    <div class="sps-company-main">
+                        <section class="sps-company-panel">
+                            <h2>Eligibility</h2>
+                            <p id="companyEligibility"></p>
+                        </section>
+
+                        <section class="sps-company-panel">
+                            <h2>Hiring Process</h2>
+                            <ol id="companyHiringProcess"></ol>
+                        </section>
+
+                        <section class="sps-company-panel" id="roadmap">
+                            <h2>Preparation Roadmap</h2>
+                            <div class="sps-roadmap-grid">
+                                <article>
+                                    <h3>Aptitude Preparation</h3>
+                                    <ul id="roadmapAptitude"></ul>
+                                </article>
+                                <article>
+                                    <h3>Coding Preparation</h3>
+                                    <ul id="roadmapCoding"></ul>
+                                </article>
+                                <article>
+                                    <h3>Interview Preparation</h3>
+                                    <ul id="roadmapInterview"></ul>
+                                </article>
+                            </div>
+                        </section>
+
+                        <section class="sps-company-panel">
+                            <h2>Resume Tips</h2>
+                            <ul id="companyResumeTips"></ul>
+                        </section>
+
+                        <section class="sps-company-panel">
+                            <h2>Previous Questions</h2>
+                            <ul id="companyPreviousQuestions"></ul>
+                        </section>
+
+                        <section class="sps-company-panel">
+                            <h2>Resources</h2>
+                            <ul id="companyResources" class="sps-resource-list"></ul>
+                            <p id="companySourceAttribution" class="sps-source-attribution"></p>
+                        </section>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="sps-footer">
+        <div class="container">
+            <div class="sps-footer-bottom">
+                <span>&copy; 2026 SMART PLACEMENT SYSTEM</span>
+                <span>Company Preparation Template</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/jquery.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="companies.js"></script>
+    <script>
+        function getCompanyId() {
+            return new URLSearchParams(window.location.search).get('id') || 'tcs';
+        }
+
+        function renderList(elementId, items, ordered) {
+            const element = document.getElementById(elementId);
+            element.innerHTML = '';
+            items.forEach((item) => {
+                const li = document.createElement('li');
+                li.textContent = item;
+                element.appendChild(li);
+            });
+        }
+
+        function renderResources(resources) {
+            const list = document.getElementById('companyResources');
+            list.innerHTML = '';
+            resources.forEach((resource) => {
+                const li = document.createElement('li');
+                if (resource.url) {
+                    const link = document.createElement('a');
+                    link.href = resource.url;
+                    link.textContent = resource.label;
+                    if (/^https?:\/\//.test(resource.url)) {
+                        link.target = '_blank';
+                        link.rel = 'noopener noreferrer';
+                    }
+                    li.appendChild(link);
+                } else {
+                    li.textContent = resource.label;
+                }
+                list.appendChild(li);
+            });
+        }
+
+        function renderCompanyNav(companies, currentId) {
+            const nav = document.getElementById('companyNav');
+            nav.innerHTML = '';
+            companies.forEach((company) => {
+                const link = document.createElement('a');
+                link.href = `company.html?id=${company.id}`;
+                link.textContent = company.name;
+                if (company.id === currentId) {
+                    link.className = 'active';
+                }
+                nav.appendChild(link);
+            });
+        }
+
+        function renderCompany() {
+            const companies = window.SPS_COMPANIES || [];
+            const requestedId = getCompanyId().toLowerCase();
+            const company = companies.find((item) => item.id === requestedId) || companies[0];
+            if (!company) return;
+
+            document.title = `${company.name} Preparation | SMART PLACEMENT SYSTEM`;
+            document.getElementById('companyName').textContent = company.name;
+            document.getElementById('companyOverview').textContent = company.overview;
+            document.getElementById('companyEligibility').textContent = company.eligibility;
+
+            const logoCard = document.getElementById('companyLogoCard');
+            logoCard.innerHTML = '';
+            if (company.logo) {
+                const img = document.createElement('img');
+                img.src = company.logo;
+                img.alt = `${company.name} logo`;
+                logoCard.appendChild(img);
+            } else {
+                logoCard.textContent = company.initials || company.name.slice(0, 3).toUpperCase();
+            }
+
+            renderCompanyNav(companies, company.id);
+            renderList('companyHiringProcess', company.hiringProcess || [], true);
+            renderList('roadmapAptitude', company.roadmap.aptitude || [], false);
+            renderList('roadmapCoding', company.roadmap.coding || [], false);
+            renderList('roadmapInterview', company.roadmap.interview || [], false);
+            renderList('companyResumeTips', company.resumeTips || [], false);
+            renderList('companyPreviousQuestions', company.previousQuestions || [], false);
+            renderResources(company.resources || []);
+
+            const sourceAttribution = document.getElementById('companySourceAttribution');
+            sourceAttribution.textContent = company.sourceAttribution || '';
+            sourceAttribution.style.display = company.sourceAttribution ? 'block' : 'none';
+        }
+
+        document.addEventListener('DOMContentLoaded', renderCompany);
+    </script>
+</body>
+</html>

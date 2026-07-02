@@ -4,30 +4,113 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Login/Register</title>
-    <link href="https://fonts.googleapis.com/css?family=Roboto:400,500,700" rel="stylesheet">
+    <title>Student Login | SMART PLACEMENT SYSTEM</title>
+    <link href="https://fonts.googleapis.com/css?family=Roboto:400,500,700,900" rel="stylesheet">
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            font-family: 'Roboto', sans-serif;
-            background-color: #f4f4f4;
+            align-items: stretch;
+            background: #f5f8fc;
+            color: #26323f;
             display: flex;
-            justify-content: center;
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            min-height: 100vh;
+        }
+
+        .sps-auth-shell {
+            display: grid;
+            grid-template-columns: minmax(320px, 1fr) minmax(360px, 460px);
+            min-height: 100vh;
+            width: 100%;
+        }
+
+        .sps-auth-hero {
+            background: linear-gradient(rgba(14, 28, 46, 0.72), rgba(14, 28, 46, 0.72)), url("images/career.jpg") center center / cover no-repeat;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 42px;
+        }
+
+        .sps-brand {
             align-items: center;
-            height: 100vh;
+            color: #ffffff;
+            display: flex;
+            font-weight: 900;
+            gap: 12px;
+            letter-spacing: 0;
+            text-decoration: none;
+        }
+
+        .sps-brand-mark {
+            align-items: center;
+            background: #0b63ce;
+            border-radius: 8px;
+            display: inline-flex;
+            height: 42px;
+            justify-content: center;
+            width: 42px;
+        }
+
+        .sps-auth-copy {
+            max-width: 620px;
+        }
+
+        .sps-kicker {
+            color: #9ed0ff;
+            font-size: 13px;
+            font-weight: 900;
+            margin: 0 0 14px;
+            text-transform: uppercase;
+        }
+
+        .sps-auth-copy h1 {
+            font-size: 48px;
+            line-height: 1.1;
+            margin: 0 0 18px;
+        }
+
+        .sps-auth-copy p {
+            color: #e6edf5;
+            font-size: 17px;
+            line-height: 1.7;
             margin: 0;
         }
 
+        .sps-auth-panel {
+            align-items: center;
+            display: flex;
+            justify-content: center;
+            padding: 34px;
+        }
+
         .form-container {
-            background-color: white;
+            background: #ffffff;
+            border: 1px solid #e5edf6;
+            border-radius: 8px;
+            box-shadow: 0 16px 34px rgba(15, 39, 68, 0.12);
             padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
-            width: 350px;
+            width: 100%;
         }
 
         .form-container h2 {
-            text-align: center;
-            margin-bottom: 20px;
+            color: #17212d;
+            font-size: 28px;
+            font-weight: 900;
+            margin: 0 0 8px;
+            text-align: left;
+        }
+
+        .sps-form-note {
+            color: #617083;
+            font-size: 14px;
+            line-height: 1.6;
+            margin: 0 0 22px;
         }
 
         .form-container form {
@@ -37,129 +120,203 @@
 
         .form-container input,
         .form-container select {
-            margin-bottom: 15px;
-            padding: 10px;
-            border: 1px solid #ddd;
-            border-radius: 5px;
+            background: #f8fbff;
+            border: 1px solid #dbe8f5;
+            border-radius: 8px;
+            color: #26323f;
+            font-size: 14px;
+            margin-bottom: 14px;
+            min-height: 44px;
+            padding: 11px 12px;
+            width: 100%;
         }
 
-        .form-container button {
-            padding: 10px;
-            background-color: #007bff;
-            color: white;
+        .form-container input:focus,
+        .form-container select:focus {
+            border-color: #0b63ce;
+            box-shadow: 0 0 0 3px rgba(11, 99, 206, 0.12);
+            outline: none;
+        }
+
+        .form-container button[type="submit"] {
+            background: #0b63ce;
             border: none;
-            border-radius: 5px;
+            border-radius: 8px;
+            box-shadow: 0 14px 26px rgba(11, 99, 206, 0.22);
+            color: #ffffff;
             cursor: pointer;
+            font-size: 14px;
+            font-weight: 900;
+            min-height: 46px;
+            padding: 12px;
         }
 
-        .form-container button:hover {
-            background-color: #0056b3;
+        .form-container button[type="submit"]:hover {
+            background: #084f9f;
         }
 
         .form-container .toggle-btn {
             background: none;
             border: none;
-            color: #007bff;
-            text-decoration: underline;
+            color: #0b63ce;
             cursor: pointer;
+            font-weight: 900;
             padding: 0;
         }
 
-        .error-message {
-            color: red;
+        .sps-switch-text {
+            color: #617083;
+            font-size: 14px;
+            margin: 18px 0 0;
             text-align: center;
+        }
+
+        .error-message {
+            background: #fff0f0;
+            border: 1px solid #ffd0d0;
+            border-radius: 8px;
+            color: #b42318;
             display: none;
+            font-size: 13px;
+            margin: 0 0 14px;
+            padding: 10px;
+            text-align: center;
         }
 
         .gender-container {
+            background: #f8fbff;
+            border: 1px solid #dbe8f5;
+            border-radius: 8px;
             display: flex;
+            gap: 14px;
             justify-content: space-between;
+            margin-bottom: 14px;
+            padding: 11px 12px;
         }
 
         .form-container input[type="radio"] {
-            margin-right: 10px;
-            display: inline-block;
+            margin: 0 8px 0 0;
+            min-height: auto;
+            width: auto;
         }
 
         .form-container label {
-            margin-right: 20px;
+            color: #26323f;
             display: inline-block;
-            font-weight: normal;
+            font-size: 14px;
+            font-weight: 700;
+            margin: 0;
         }
 
-        /* Style for Back to Index link */
         .back-link {
+            margin-top: 18px;
             text-align: center;
-            margin-top: 20px;
         }
 
         .back-link a {
-            color: #007bff;
-            text-decoration: underline;
+            color: #0b63ce;
+            font-size: 14px;
+            font-weight: 900;
+            text-decoration: none;
+        }
+
+        @media (max-width: 900px) {
+            .sps-auth-shell {
+                grid-template-columns: 1fr;
+            }
+
+            .sps-auth-hero {
+                min-height: 360px;
+            }
+
+            .sps-auth-copy h1 {
+                font-size: 36px;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .sps-auth-hero,
+            .sps-auth-panel {
+                padding: 24px;
+            }
         }
     </style>
 </head>
 
 <body>
-    <div class="form-container" id="loginFormContainer">
-        <h2>Student Login</h2>
-        <form id="studentLoginForm" onsubmit="validateLoginForm(event)">
-            <input type="text" id="loginUsername" placeholder="Username" required>
-            <input type="password" id="loginPassword" placeholder="Password" required>
-            <div class="error-message" id="loginErrorMessage">Invalid username or password.</div>
-            <button type="submit">Login</button>
-        </form>
-        <p style="text-align:center;">Don't have an account? <button class="toggle-btn" onclick="toggleForms()">Register here</button></p>
-        <!-- Back to Index Link -->
-        <div class="back-link">
-            <a href="index.html">Back to Index</a>
-        </div>
-    </div>
+    <main class="sps-auth-shell">
+        <section class="sps-auth-hero">
+            <a class="sps-brand" href="index.html">
+                <span class="sps-brand-mark">SP</span>
+                <span>SMART PLACEMENT SYSTEM</span>
+            </a>
+            <div class="sps-auth-copy">
+                <p class="sps-kicker">Student access</p>
+                <h1>Prepare, track, and improve your placement readiness.</h1>
+                <p>Use the student portal to access aptitude practice, coding preparation, resume tools, interview preparation, announcements, and progress snapshots.</p>
+            </div>
+        </section>
 
-    <div class="form-container" id="registerFormContainer" style="display:none;">
-        <h2>Student Register</h2>
-        <form id="studentRegisterForm" onsubmit="validateRegisterForm(event)">
-            <input type="text" id="name" placeholder="Full Name" required>
-            <input type="email" id="email" placeholder="Email" required>
-            <input type="tel" id="phone" placeholder="Phone Number" required>
-            <input type="date" id="dob" placeholder="Date of Birth" required>
-            <input type="text" id="college" placeholder="College Name" required>
-
-            <!-- Department Dropdown -->
-            <select id="department" required>
-                <option value="">Select Department</option>
-                <option value="COMPS">COMPS</option>
-                <option value="MECH">MECH</option>
-                <option value="EXTC">EXTC</option>
-                <option value="IT">IT</option>
-                <option value="CIVIL">CIVIL</option>
-                <option value="ELX">ELX</option>
-                <option value="AI&DS">AI&DS</option>
-            </select>
-
-            <!-- Gender Radio Buttons -->
-            <div class="gender-container">
-                <div>
-                    <input type="radio" id="male" name="gender" value="Male" required>
-                    <label for="Male">Male</label>
-                </div>
-                <div>
-                    <input type="radio" id="female" name="gender" value="Female" required>
-                    <label for="Female">Female</label>
+        <section class="sps-auth-panel">
+            <div class="form-container" id="loginFormContainer">
+                <h2>Student Login</h2>
+                <p class="sps-form-note">Sign in to continue to your preparation dashboard.</p>
+                <form id="studentLoginForm" onsubmit="validateLoginForm(event)">
+                    <input type="text" id="loginUsername" placeholder="Username" required>
+                    <input type="password" id="loginPassword" placeholder="Password" required>
+                    <div class="error-message" id="loginErrorMessage">Invalid username or password.</div>
+                    <button type="submit">Login</button>
+                </form>
+                <p class="sps-switch-text">Don't have an account? <button class="toggle-btn" onclick="toggleForms()">Register here</button></p>
+                <div class="back-link">
+                    <a href="index.html">Back to Home</a>
                 </div>
             </div>
 
-            <input type="text" id="registerUsername" placeholder="Username" required>
-            <input type="password" id="registerPassword" placeholder="Password" required>
-            <div class="error-message" id="registerErrorMessage">Please fill out all fields.</div>
-            <button type="submit">Register</button>
-        </form>
-        <p style="text-align:center;">Already have an account? <button class="toggle-btn" onclick="toggleForms()">Login here</button></p>
-        <!-- Back to Index Link -->
-        <div class="back-link">
-            <a href="index.html">Back to Index</a>
-        </div>
-    </div>
+            <div class="form-container" id="registerFormContainer" style="display:none;">
+                <h2>Student Register</h2>
+                <p class="sps-form-note">Create your student account to begin placement preparation.</p>
+                <form id="studentRegisterForm" onsubmit="validateRegisterForm(event)">
+                    <input type="text" id="name" placeholder="Full Name" required>
+                    <input type="email" id="email" placeholder="Email" required>
+                    <input type="tel" id="phone" placeholder="Phone Number" required>
+                    <input type="date" id="dob" placeholder="Date of Birth" required>
+                    <input type="text" id="college" placeholder="College Name" required>
+
+                    <select id="department" required>
+                        <option value="">Select Department</option>
+                        <option value="COMPS">COMPS</option>
+                        <option value="MECH">MECH</option>
+                        <option value="EXTC">EXTC</option>
+                        <option value="IT">IT</option>
+                        <option value="CIVIL">CIVIL</option>
+                        <option value="ELX">ELX</option>
+                        <option value="AI&DS">AI&DS</option>
+                    </select>
+
+                    <div class="gender-container">
+                        <div>
+                            <input type="radio" id="male" name="gender" value="Male" required>
+                            <label for="Male">Male</label>
+                        </div>
+                        <div>
+                            <input type="radio" id="female" name="gender" value="Female" required>
+                            <label for="Female">Female</label>
+                        </div>
+                    </div>
+
+                    <input type="text" id="registerUsername" placeholder="Username" required>
+                    <input type="password" id="registerPassword" placeholder="Password" required>
+                    <div class="error-message" id="registerErrorMessage">Please fill out all fields.</div>
+                    <button type="submit">Register</button>
+                </form>
+                <p class="sps-switch-text">Already have an account? <button class="toggle-btn" onclick="toggleForms()">Login here</button></p>
+                <div class="back-link">
+                    <a href="index.html">Back to Home</a>
+                </div>
+            </div>
+        </section>
+    </main>
 
     <script>
         function toggleForms() {

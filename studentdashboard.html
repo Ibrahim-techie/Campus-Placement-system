@@ -5,185 +5,591 @@
   <meta charset="UTF-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Student Dashboard</title>
+  <title>Student Dashboard | SMART PLACEMENT SYSTEM</title>
   <style>
-    /* CSS styles go here */
+    * {
+      box-sizing: border-box;
+    }
+
     body {
-      margin: 0;
+      background: #f5f8fc;
+      color: #26323f;
       font-family: Arial, sans-serif;
-      display: flex;
-      height: 100vh;
+      margin: 0;
+      min-height: 100vh;
     }
 
     .dashboard {
-      display: flex;
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      min-height: 100vh;
       width: 100%;
-      height: 100%;
     }
 
     .sidebar {
-      width: 250px;
-      background-color: #2c3e50;
-      color: white;
-      padding: 20px;
-      height: 100%;
+      background: #17212d;
+      color: #ffffff;
+      padding: 24px 18px;
     }
 
-    .sidebar h2 {
-      text-align: center;
-      margin-bottom: 20px;
+    .sps-brand {
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      gap: 12px;
+      margin-bottom: 24px;
+      padding-bottom: 22px;
+    }
+
+    .sps-brand-mark {
+      align-items: center;
+      background: #0b63ce;
+      border-radius: 8px;
+      display: inline-flex;
+      font-weight: 900;
+      height: 42px;
+      justify-content: center;
+      width: 42px;
+    }
+
+    .sps-brand h2 {
+      color: #ffffff;
+      font-size: 16px;
+      line-height: 1.25;
+      margin: 0;
     }
 
     .sidebar ul {
       list-style: none;
+      margin: 0;
       padding: 0;
     }
 
     .sidebar ul li {
-      margin-bottom: 15px;
+      margin-bottom: 8px;
     }
 
     .sidebar ul li a {
-      color: white;
-      text-decoration: none;
-      font-size: 18px;
+      border-radius: 8px;
+      color: #c9d5e1;
       display: block;
-      padding: 10px;
-      border-radius: 5px;
-      transition: background-color 0.3s;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 12px 14px;
+      text-decoration: none;
+      transition: background-color 0.2s, color 0.2s;
     }
 
-    .sidebar ul li a:hover {
-      background-color: #34495e;
+    .sidebar ul li a:hover,
+    .sidebar ul li a:focus {
+      background: rgba(11, 99, 206, 0.22);
+      color: #ffffff;
     }
 
     .main-content {
-      flex-grow: 1;
-      padding: 20px;
-      background-color: #ecf0f1;
+      padding: 32px;
     }
 
-    .main-content h1 {
-      margin-top: 0;
+    .sps-topbar {
+      align-items: center;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+
+    .sps-topbar h1 {
+      color: #17212d;
+      font-size: 30px;
+      font-weight: 900;
+      margin: 0;
+    }
+
+    .sps-topbar p {
+      color: #617083;
+      margin: 8px 0 0;
+    }
+
+    .sps-badge {
+      background: #edf5ff;
+      border: 1px solid #dbe8f5;
+      border-radius: 999px;
+      color: #0b63ce;
+      font-size: 13px;
+      font-weight: 900;
+      padding: 9px 14px;
     }
 
     #content {
-      margin-top: 20px;
+      background: #ffffff;
+      border: 1px solid #e5edf6;
+      border-radius: 8px;
+      box-shadow: 0 16px 34px rgba(15, 39, 68, 0.08);
+      min-height: 520px;
+      padding: 28px;
+    }
+
+    #content h2 {
+      color: #17212d;
+      font-size: 26px;
+      font-weight: 900;
+      margin: 0 0 12px;
+    }
+
+    #content p {
+      color: #617083;
+      line-height: 1.7;
+    }
+
+    .sps-progress-grid {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      margin: 22px 0 24px;
+    }
+
+    .sps-progress-card,
+    .sps-action-card,
+    .announcement {
+      background: #f8fbff;
+      border: 1px solid #dbe8f5;
+      border-radius: 8px;
       padding: 20px;
-      background-color: white;
-      border-radius: 5px;
-      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .sps-progress-card span {
+      color: #617083;
+      display: block;
+      font-size: 13px;
+      font-weight: 900;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    .sps-progress-card strong {
+      color: #0b63ce;
+      display: block;
+      font-size: 30px;
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+
+    .sps-mock-note {
+      background: #edf5ff;
+      border: 1px solid #dbe8f5;
+      border-radius: 8px;
+      color: #526173;
+      font-size: 13px;
+      font-weight: 700;
+      margin: 18px 0 0;
+      padding: 12px;
+    }
+
+    .sps-progress-layout {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: 280px minmax(0, 1fr);
+      margin-top: 20px;
+    }
+
+    .sps-overall-card,
+    .sps-chart-card {
+      background: #f8fbff;
+      border: 1px solid #dbe8f5;
+      border-radius: 8px;
+      padding: 22px;
+    }
+
+    .sps-overall-card span,
+    .sps-chart-card span {
+      color: #617083;
+      display: block;
+      font-size: 13px;
+      font-weight: 900;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    .sps-overall-card strong {
+      color: #0b63ce;
+      display: block;
+      font-size: 46px;
+      line-height: 1;
+      margin-bottom: 14px;
+    }
+
+    .sps-chart-card h3 {
+      color: #17212d;
+      font-size: 20px;
+      font-weight: 900;
+      margin: 0 0 18px;
+    }
+
+    .sps-bar-row {
+      align-items: center;
+      display: grid;
+      gap: 12px;
+      grid-template-columns: 150px minmax(0, 1fr) 48px;
+      margin-bottom: 14px;
+    }
+
+    .sps-bar-label,
+    .sps-bar-value {
+      color: #526173;
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .sps-bar-track {
+      background: #dbe8f5;
+      border-radius: 999px;
+      height: 12px;
+      overflow: hidden;
+    }
+
+    .sps-bar-fill {
+      background: #0b63ce;
+      display: block;
+      height: 100%;
+    }
+
+    .sps-meter {
+      background: #dbe8f5;
+      border-radius: 999px;
+      height: 8px;
+      overflow: hidden;
+    }
+
+    .sps-meter i {
+      background: #0b63ce;
+      display: block;
+      height: 100%;
+    }
+
+    .sps-action-grid {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin-top: 20px;
+    }
+
+    .sps-action-card h3 {
+      color: #17212d;
+      font-size: 18px;
+      margin: 0 0 8px;
+    }
+
+    .sps-company-prep-grid {
+      display: grid;
+      gap: 14px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin-top: 20px;
+    }
+
+    .sps-company-prep-grid a {
+      background: #f8fbff;
+      border: 1px solid #dbe8f5;
+      border-radius: 8px;
+      color: #17212d;
+      display: block;
+      font-weight: 900;
+      min-height: 58px;
+      padding: 20px 12px;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .sps-company-prep-grid a:hover,
+    .sps-company-prep-grid a:focus {
+      border-color: #0b63ce;
+      color: #0b63ce;
     }
 
     .form-group {
-      margin-bottom: 15px;
+      margin-bottom: 16px;
     }
 
     .form-group label {
+      color: #17212d;
       display: block;
-      margin-bottom: 5px;
+      font-weight: 800;
+      margin-bottom: 7px;
     }
 
     .form-group input {
-      width: 60%;
-      padding: 10px;
-      border-radius: 5px;
-      border: 1px solid #ccc;
+      background: #f8fbff;
+      border: 1px solid #dbe8f5;
+      border-radius: 8px;
+      min-height: 42px;
+      padding: 10px 12px;
+      width: min(100%, 520px);
     }
 
     .form-actions {
       margin-top: 20px;
     }
 
-    .form-actions button {
-      padding: 10px 20px;
-      background-color: #2c3e50;
-      color: white;
-      border: none;
-      border-radius: 5px;
-      cursor: pointer;
-    }
-
-    .form-actions button:hover {
-      background-color: #34495e;
-    }
-
-    .button-container {
-      margin: 0rem 0rem 2.5rem 7rem;
-      height: 100%;
-    }
-
+    .form-actions button,
     .btn {
-      border: 1px solid #000;
-      background-color: transparent;
-      color: #000;
-      padding: 10px 20px;
-      border-radius: 5px;
+      background: #0b63ce;
+      border: 1px solid #0b63ce;
+      border-radius: 8px;
+      box-shadow: 0 12px 22px rgba(11, 99, 206, 0.18);
+      color: #ffffff;
       cursor: pointer;
+      display: inline-block;
+      font-size: 14px;
+      font-weight: 900;
+      margin: 6px 8px 6px 0;
+      min-height: 44px;
+      padding: 12px 18px;
       text-decoration: none;
     }
 
+    .form-actions button:hover,
     .btn:hover {
-      background-color: #000;
-      color: #fff;
+      background: #084f9f;
+      border-color: #084f9f;
+      color: #ffffff;
     }
 
     .btn a {
+      color: inherit;
       text-decoration: none;
-      color: inherit;
-    }
-
-    .btn a:hover {
-      color: inherit;
     }
 
     .announcement {
-      margin-bottom: 20px;
+      margin-bottom: 16px;
     }
 
     .announcement h3 {
-      margin-bottom: 10px;
-    }
-
-    .announcement p {
-      font-size: 16px;
-      line-height: 1.5;
+      color: #17212d;
+      margin: 0 0 8px;
     }
 
     .announcement small {
-      color: #777;
+      color: #617083;
+    }
+
+    @media (max-width: 980px) {
+      .dashboard {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: static;
+      }
+
+      .sidebar ul {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .sidebar ul li {
+        margin: 0;
+      }
+
+      .sps-progress-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .sps-progress-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .main-content {
+        padding: 20px;
+      }
+
+      .sidebar ul,
+      .sps-progress-grid,
+      .sps-action-grid,
+      .sps-company-prep-grid,
+      .sps-bar-row {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
 
 <body>
   <div class="dashboard">
-    <div class="sidebar">
-      <h2>Student Portal</h2>
+    <aside class="sidebar">
+      <div class="sps-brand">
+        <span class="sps-brand-mark">SP</span>
+        <h2>Student Portal</h2>
+      </div>
       <ul>
         <li><a href="#" id="dashboard">Dashboard</a></li>
+        <li><a href="#" id="progressdashboard">Progress Dashboard</a></li>
+        <li><a href="#" id="companyprep">Company Preparation</a></li>
         <li><a href="#" id="aptitude">Aptitude</a></li>
-        <li><a href="#" id="tech">DSA Practice</a></li>
-        <li><a href="#" id="Mockinterview">Mock-Interview</a></li>
+        <li><a href="#" id="tech">Coding Practice</a></li>
+        <li><a href="#" id="Mockinterview">Interview Preparation</a></li>
         <li><a href="#" id="resume">Resume Builder</a></li>
-        <li><a href="#" id="resumeats">Resume Scanner</a></li>
+        <li><a href="#" id="resumeats">Resume Analyzer</a></li>
         <li><a href="#" id="announcements">Announcements</a></li>
         <li><a href="#" id="profile">Profile</a></li>
         <li><a href="#" id="logout">Logout</a></li>
       </ul>
-    </div>
+    </aside>
 
-    <div class="main-content">
-      <h1>Welcome, <span id="fullName">Student</span></h1>
-      <div id="content">
-        <p>Select an option from the sidebar to view more details.</p>
+    <main class="main-content">
+      <div class="sps-topbar">
+        <div>
+          <h1>Welcome, <span id="fullName">Student</span></h1>
+          <p>Track your preparation and open the modules you need for the next campus drive.</p>
+        </div>
+        <span class="sps-badge">SMART PLACEMENT SYSTEM</span>
       </div>
-    </div>
+      <div id="content">
+        <h2>Progress Dashboard</h2>
+        <p>Visual mockup using realistic sample data. These numbers are not connected to MongoDB or real module scores.</p>
+        <div class="sps-progress-grid">
+          <div class="sps-progress-card">
+            <span>Aptitude Score</span>
+            <strong>76%</strong>
+            <div class="sps-meter"><i style="width:76%"></i></div>
+          </div>
+          <div class="sps-progress-card">
+            <span>Coding Score</span>
+            <strong>68%</strong>
+            <div class="sps-meter"><i style="width:68%"></i></div>
+          </div>
+          <div class="sps-progress-card">
+            <span>Resume Status</span>
+            <strong>Ready</strong>
+            <div class="sps-meter"><i style="width:84%"></i></div>
+          </div>
+          <div class="sps-progress-card">
+            <span>Interview Progress</span>
+            <strong>61%</strong>
+            <div class="sps-meter"><i style="width:61%"></i></div>
+          </div>
+        </div>
+        <div class="sps-progress-layout">
+          <div class="sps-overall-card">
+            <span>Overall Completion</span>
+            <strong>72%</strong>
+            <div class="sps-meter"><i style="width:72%"></i></div>
+            <p class="sps-mock-note">Sample-only progress indicator for project presentation.</p>
+          </div>
+          <div class="sps-chart-card">
+            <span>No Dependency Chart</span>
+            <h3>Readiness Breakdown</h3>
+            <div class="sps-bar-row">
+              <div class="sps-bar-label">Aptitude</div>
+              <div class="sps-bar-track"><i class="sps-bar-fill" style="width:76%"></i></div>
+              <div class="sps-bar-value">76%</div>
+            </div>
+            <div class="sps-bar-row">
+              <div class="sps-bar-label">Coding</div>
+              <div class="sps-bar-track"><i class="sps-bar-fill" style="width:68%"></i></div>
+              <div class="sps-bar-value">68%</div>
+            </div>
+            <div class="sps-bar-row">
+              <div class="sps-bar-label">Resume</div>
+              <div class="sps-bar-track"><i class="sps-bar-fill" style="width:84%"></i></div>
+              <div class="sps-bar-value">84%</div>
+            </div>
+            <div class="sps-bar-row">
+              <div class="sps-bar-label">Interview</div>
+              <div class="sps-bar-track"><i class="sps-bar-fill" style="width:61%"></i></div>
+              <div class="sps-bar-value">61%</div>
+            </div>
+          </div>
+        </div>
+        <div class="sps-action-grid">
+          <div class="sps-action-card">
+            <h3>Next Best Step</h3>
+            <p>Attempt one aptitude quiz and review the analysis dashboard.</p>
+          </div>
+          <div class="sps-action-card">
+            <h3>Placement Focus</h3>
+            <p>Prepare coding and interview basics before company-specific practice begins.</p>
+          </div>
+        </div>
+      </div>
+    </main>
   </div>
 
   <script>
     document.addEventListener('DOMContentLoaded', function () {
       const content = document.getElementById('content');
+      function renderProgressDashboard() {
+        content.innerHTML = `
+          <h2>Progress Dashboard</h2>
+          <p>Visual mockup using realistic sample data. These numbers are not connected to MongoDB or real module scores.</p>
+          <div class="sps-progress-grid">
+            <div class="sps-progress-card">
+              <span>Aptitude Score</span>
+              <strong>76%</strong>
+              <div class="sps-meter"><i style="width:76%"></i></div>
+            </div>
+            <div class="sps-progress-card">
+              <span>Coding Score</span>
+              <strong>68%</strong>
+              <div class="sps-meter"><i style="width:68%"></i></div>
+            </div>
+            <div class="sps-progress-card">
+              <span>Resume Status</span>
+              <strong>Ready</strong>
+              <div class="sps-meter"><i style="width:84%"></i></div>
+            </div>
+            <div class="sps-progress-card">
+              <span>Interview Progress</span>
+              <strong>61%</strong>
+              <div class="sps-meter"><i style="width:61%"></i></div>
+            </div>
+          </div>
+          <div class="sps-progress-layout">
+            <div class="sps-overall-card">
+              <span>Overall Completion</span>
+              <strong>72%</strong>
+              <div class="sps-meter"><i style="width:72%"></i></div>
+              <p class="sps-mock-note">Sample-only progress indicator for project presentation.</p>
+            </div>
+            <div class="sps-chart-card">
+              <span>No Dependency Chart</span>
+              <h3>Readiness Breakdown</h3>
+              <div class="sps-bar-row">
+                <div class="sps-bar-label">Aptitude</div>
+                <div class="sps-bar-track"><i class="sps-bar-fill" style="width:76%"></i></div>
+                <div class="sps-bar-value">76%</div>
+              </div>
+              <div class="sps-bar-row">
+                <div class="sps-bar-label">Coding</div>
+                <div class="sps-bar-track"><i class="sps-bar-fill" style="width:68%"></i></div>
+                <div class="sps-bar-value">68%</div>
+              </div>
+              <div class="sps-bar-row">
+                <div class="sps-bar-label">Resume</div>
+                <div class="sps-bar-track"><i class="sps-bar-fill" style="width:84%"></i></div>
+                <div class="sps-bar-value">84%</div>
+              </div>
+              <div class="sps-bar-row">
+                <div class="sps-bar-label">Interview</div>
+                <div class="sps-bar-track"><i class="sps-bar-fill" style="width:61%"></i></div>
+                <div class="sps-bar-value">61%</div>
+              </div>
+            </div>
+          </div>
+          <div class="sps-action-grid">
+            <div class="sps-action-card">
+              <h3>Next Best Step</h3>
+              <p>Attempt one aptitude quiz and review the analysis dashboard.</p>
+            </div>
+            <div class="sps-action-card">
+              <h3>Placement Focus</h3>
+              <p>Prepare coding and interview basics before company-specific practice begins.</p>
+            </div>
+          </div>
+        `;
+      }
 
       // Fetch the full name from localStorage
       const fullName = localStorage.getItem('fullName');
@@ -193,8 +599,33 @@
 
       // Dashboard Section
       document.getElementById('dashboard').addEventListener('click', function () {
-        content.innerHTML =
-          '<h2>Dashboard</h2><p>Welcome to your dashboard. Here you will find an overview of your activities and performance.</p>';
+        renderProgressDashboard();
+      });
+
+      // Progress Dashboard Section
+      document.getElementById('progressdashboard').addEventListener('click', function (event) {
+        event.preventDefault();
+        renderProgressDashboard();
+      });
+
+      // Company Preparation Section
+      document.getElementById('companyprep').addEventListener('click', function (event) {
+        event.preventDefault();
+        content.innerHTML = `
+          <h2>Company Preparation</h2>
+          <p>Select a company to open its preparation guide. All companies use one reusable template powered by a single data file.</p>
+          <div class="sps-company-prep-grid">
+            <a href="company.html?id=tcs">TCS</a>
+            <a href="company.html?id=infosys">Infosys</a>
+            <a href="company.html?id=wipro">Wipro</a>
+            <a href="company.html?id=accenture">Accenture</a>
+            <a href="company.html?id=cognizant">Cognizant</a>
+            <a href="company.html?id=capgemini">Capgemini</a>
+            <a href="company.html?id=google">Google</a>
+            <a href="company.html?id=amazon">Amazon</a>
+            <a href="company.html?id=microsoft">Microsoft</a>
+          </div>
+        `;
       });
 
       // Aptitude Section with two inner buttons
@@ -202,6 +633,7 @@
         event.preventDefault();
         content.innerHTML = `
             <h2>Aptitude Options</h2>
+            <p>Practice aptitude questions or review your performance dashboard.</p>
             <button id="quizButton" class="btn">Aptitude Quiz</button>
             <button id="dashboardButton" class="btn">Result Analysis & Visualization</button>
           `;
@@ -217,7 +649,8 @@
       document.getElementById('Mockinterview').addEventListener('click', function (event) {
         event.preventDefault();
         content.innerHTML = `
-            <h2>Mock Interview</h2>
+            <h2>Interview Preparation</h2>
+            <p>Open the existing AI interview practice module.</p>
             <button id="interButton" class="btn">Start Interview</button>
              `;
         document.getElementById('interButton').addEventListener('click', function () {
@@ -228,30 +661,22 @@
       // Resume Builder Section
       document.getElementById('resume').addEventListener('click', function () {
         content.innerHTML = `
-            <h2>Resume</h2>
-            <p>Create Your Professional Resume With Resume Builder</p>
-            <div class="row">
-              <div class="button-container">
-                <button type="button" class="btn">
-                  <a href="Form.html">Create Your Resume</a>
-                </button>
-              </div>
-            </div>
+            <h2>Resume Builder</h2>
+            <p>Create your professional resume with the existing resume builder.</p>
+            <button type="button" class="btn">
+              <a href="Form.html">Create Your Resume</a>
+            </button>
           `;
       });
 
       // Resume Scanner Section
       document.getElementById('resumeats').addEventListener('click', function () {
         content.innerHTML = `
-            <h2>Resume</h2>
-            <p>Check if your Resume is Job Ready</p>
-            <div class="row">
-              <div class="button-container">
-                <button type="button" class="btn">
-                  <a href="http://localhost:8506">Start ATS Scan</a>
-                </button>
-              </div>
-            </div>
+            <h2>Resume Analyzer</h2>
+            <p>Check if your resume is job ready with the existing ATS analyzer module.</p>
+            <button type="button" class="btn">
+              <a href="http://localhost:8506">Start ATS Scan</a>
+            </button>
           `;
       });
 
@@ -270,7 +695,6 @@
                       <p>${announcement.content}</p>
                       <p><small>Published on: ${new Date(announcement.createdAt).toLocaleString()}</small></p>
                     </div>
-                    <hr/>
                   `;
               });
               content.innerHTML = `<h2>Announcements</h2>${announcementsHtml}`;
@@ -332,7 +756,8 @@
       document.getElementById('tech').addEventListener('click', function (event) {
         event.preventDefault();
         content.innerHTML = `
-            <h2>DSA Practice Options</h2>
+            <h2>Coding Practice Options</h2>
+            <p>Open coding questions or review your DSA analysis dashboard.</p>
             <button id="dsaQuestionsButton" class="btn">DSA Questions</button>
             <button id="dsaAnalysisButton" class="btn">DSA Analysis</button>
           `;
